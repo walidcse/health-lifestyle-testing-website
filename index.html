@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VitalLife Health and Lifestyle demo website designed for manual functional and non-functional testing." />
+  <title>VitalLife | Health & Lifestyle Testing Website</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="VitalLife Home">
+        <span class="brand-mark" aria-hidden="true">VL</span>
+        <span>VitalLife</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-i18n="navHome">Home</a></li>
+        <li><a href="#wellness" data-i18n="navWellness">Wellness</a></li>
+        <li><a href="#tools" data-i18n="navTools">Tools</a></li>
+        <li><a href="#habits" data-i18n="navHabits">Habits</a></li>
+        <li><a href="#appointments" data-i18n="navAppointments">Appointments</a></li>
+        <li><a href="#testingLab" data-i18n="navTestingLab">Testing Lab</a></li>
+        <li><a href="#privacy" data-i18n="navPrivacy">Privacy</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="secondary-btn small" id="languageToggle" type="button" aria-label="Switch language">বাংলা</button>
+        <button class="secondary-btn small" id="themeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
+        <button class="primary-btn small" id="loginOpen" type="button" data-i18n="loginBtn">Login</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow" data-i18n="heroEyebrow">Health, habit, and lifestyle management</p>
+        <h1 data-i18n="heroTitle">A complete demo website for manual software testing practice.</h1>
+        <p data-i18n="heroText">
+          Track habits, calculate BMI, book wellness consultations, test login validation, check responsiveness, and run API performance experiments from one simple website.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#tools" data-i18n="startTesting">Start Testing</a>
+          <a class="secondary-btn" href="#testingLab" data-i18n="openLab">Open Testing Lab</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Daily health summary card">
+        <h2 data-i18n="todayHealth">Today’s Health Snapshot</h2>
+        <div class="stat-grid">
+          <div><strong id="habitScore">0%</strong><span data-i18n="habitScore">Habit score</span></div>
+          <div><strong id="waterGoal">2.5L</strong><span data-i18n="waterGoal">Water goal</span></div>
+          <div><strong id="sleepGoal">8h</strong><span data-i18n="sleepGoal">Sleep target</span></div>
+          <div><strong id="appointmentCount">0</strong><span data-i18n="appointments">Appointments</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="wellness">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="wellnessEyebrow">Wellness content</p>
+        <h2 data-i18n="wellnessTitle">Lifestyle Articles and Search</h2>
+        <p data-i18n="wellnessText">Use this section for smoke, sanity, interface, performance, regression, compatibility, usability, and localization testing.</p>
+      </div>
+      <div class="search-row">
+        <label for="tipSearch" class="sr-only">Search wellness articles</label>
+        <input id="tipSearch" type="search" placeholder="Search nutrition, sleep, fitness..." data-i18n-placeholder="searchPlaceholder" />
+        <select id="categoryFilter" aria-label="Filter article category">
+          <option value="all">All categories</option>
+          <option value="Nutrition">Nutrition</option>
+          <option value="Fitness">Fitness</option>
+          <option value="Sleep">Sleep</option>
+          <option value="Mental Health">Mental Health</option>
+        </select>
+        <button class="secondary-btn" id="generateTips" type="button">Generate 1,000 Articles</button>
+      </div>
+      <div id="performanceMessage" class="message" role="status" aria-live="polite"></div>
+      <div class="cards-grid" id="tipsGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="section alt" id="tools">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="toolsEyebrow">Interactive tools</p>
+        <h2 data-i18n="toolsTitle">BMI, Hydration, and Calorie Tools</h2>
+        <p data-i18n="toolsText">These tools are useful for unit testing, boundary value testing, validation testing, interface testing, and regression testing.</p>
+      </div>
+      <div class="tool-grid">
+        <form class="tool-card" id="bmiForm" novalidate>
+          <h3>BMI Calculator</h3>
+          <label for="height">Height in cm</label>
+          <input id="height" name="height" type="number" min="50" max="250" placeholder="Example: 170" required />
+          <label for="weight">Weight in kg</label>
+          <input id="weight" name="weight" type="number" min="10" max="300" placeholder="Example: 65" required />
+          <button class="primary-btn" type="submit">Calculate BMI</button>
+          <p class="result" id="bmiResult" aria-live="polite">Result will appear here.</p>
+        </form>
+
+        <form class="tool-card" id="waterForm" novalidate>
+          <h3>Water Goal Calculator</h3>
+          <label for="waterWeight">Weight in kg</label>
+          <input id="waterWeight" name="waterWeight" type="number" min="10" max="300" placeholder="Example: 70" required />
+          <label for="activityLevel">Activity level</label>
+          <select id="activityLevel" name="activityLevel">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button class="primary-btn" type="submit">Calculate Water Goal</button>
+          <p class="result" id="waterResult" aria-live="polite">Result will appear here.</p>
+        </form>
+
+        <form class="tool-card" id="calorieForm" novalidate>
+          <h3>Daily Calorie Estimator</h3>
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" min="12" max="100" placeholder="Example: 25" required />
+          <label for="goal">Goal</label>
+          <select id="goal" name="goal">
+            <option value="maintain">Maintain weight</option>
+            <option value="lose">Lose weight</option>
+            <option value="gain">Gain weight</option>
+          </select>
+          <button class="primary-btn" type="submit">Estimate Calories</button>
+          <p class="result" id="calorieResult" aria-live="polite">Result will appear here.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="habits">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="habitsEyebrow">Habit tracker</p>
+        <h2 data-i18n="habitsTitle">Create and Track Daily Habits</h2>
+        <p data-i18n="habitsText">Add, complete, delete, export, import, and reset data for functional, volume, recovery, and reliability testing.</p>
+      </div>
+      <div class="two-column">
+        <form class="panel" id="habitForm" novalidate>
+          <h3>Add a habit</h3>
+          <label for="habitName">Habit name</label>
+          <input id="habitName" name="habitName" type="text" maxlength="60" placeholder="Example: 20-minute walk" required />
+          <label for="habitCategory">Category</label>
+          <select id="habitCategory" name="habitCategory">
+            <option>Fitness</option>
+            <option>Nutrition</option>
+            <option>Sleep</option>
+            <option>Mental Health</option>
+          </select>
+          <button class="primary-btn" type="submit">Add Habit</button>
+          <p class="hint">Validation rule: habit name is required and must be under 60 characters.</p>
+        </form>
+        <div class="panel">
+          <h3>My habits</h3>
+          <div class="progress-bar" aria-label="Habit completion progress">
+            <span id="habitProgressBar"></span>
+          </div>
+          <ul class="item-list" id="habitList" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="appointments">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="appointmentEyebrow">Booking and forms</p>
+        <h2 data-i18n="appointmentTitle">Wellness Consultation Request</h2>
+        <p data-i18n="appointmentText">This form supports validation, integration, acceptance, interface, usability, security, and compliance testing.</p>
+      </div>
+      <div class="two-column">
+        <form class="panel" id="appointmentForm" novalidate>
+          <h3>Book an appointment</h3>
+          <label for="fullName">Full name</label>
+          <input id="fullName" name="fullName" type="text" minlength="2" maxlength="70" placeholder="Your name" required />
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="name@example.com" required />
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" pattern="^[0-9+\-\s]{7,18}$" placeholder="+880 1XXXXXXXXX" required />
+          <label for="consultType">Consultation type</label>
+          <select id="consultType" name="consultType">
+            <option>Nutrition Plan</option>
+            <option>Fitness Coaching</option>
+            <option>Sleep Routine</option>
+            <option>Mental Wellness</option>
+          </select>
+          <label for="appointmentDate">Preferred date</label>
+          <input id="appointmentDate" name="appointmentDate" type="date" required />
+          <label for="message">Health goal or note</label>
+          <textarea id="message" name="message" rows="4" maxlength="250" placeholder="Write your goal..." required></textarea>
+          <label class="checkbox-row">
+            <input id="consent" name="consent" type="checkbox" required />
+            <span>I agree that this demo website stores this information in my browser only.</span>
+          </label>
+          <button class="primary-btn" type="submit">Submit Request</button>
+          <p class="error-message" id="appointmentError" aria-live="assertive"></p>
+        </form>
+        <div class="panel">
+          <h3>Appointment dashboard</h3>
+          <ul class="item-list" id="appointmentList" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="journal">
+      <div class="section-heading">
+        <p class="eyebrow">Security and data handling</p>
+        <h2>Wellness Journal with XSS Protection</h2>
+        <p>Try entering <code>&lt;script&gt;alert('xss')&lt;/script&gt;</code>. The website will display it as safe text instead of running it.</p>
+      </div>
+      <div class="two-column">
+        <form class="panel" id="journalForm" novalidate>
+          <h3>Add journal entry</h3>
+          <label for="mood">Mood</label>
+          <select id="mood" name="mood">
+            <option>Good</option>
+            <option>Average</option>
+            <option>Stressed</option>
+            <option>Energetic</option>
+          </select>
+          <label for="journalText">Entry</label>
+          <textarea id="journalText" name="journalText" rows="4" maxlength="300" placeholder="Write a short note..." required></textarea>
+          <button class="primary-btn" type="submit">Save Journal</button>
+        </form>
+        <div class="panel">
+          <h3>Saved journal entries</h3>
+          <ul class="item-list" id="journalList" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="testingLab">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="labEyebrow">Non-functional testing lab</p>
+        <h2 data-i18n="labTitle">Performance, Load, Stress, Volume, Recovery, and Reliability Tools</h2>
+        <p data-i18n="labText">Run this site through the optional Node server for API-based testing. Static mode still supports UI performance and volume testing.</p>
+      </div>
+      <div class="lab-grid">
+        <div class="panel">
+          <h3>API health check</h3>
+          <p class="hint">Works when the website is opened using <code>node server.js</code>.</p>
+          <button class="secondary-btn" id="apiStatusBtn" type="button">Check API Status</button>
+          <button class="secondary-btn" id="retryApiBtn" type="button">Retry Failed API</button>
+          <pre class="output" id="apiOutput">API output will appear here.</pre>
+        </div>
+        <div class="panel">
+          <h3>Browser load test</h3>
+          <label for="loadEndpoint">Endpoint</label>
+          <select id="loadEndpoint">
+            <option value="/api/status">/api/status</option>
+            <option value="/api/health-tips">/api/health-tips</option>
+            <option value="/api/slow?ms=200">/api/slow?ms=200</option>
+          </select>
+          <label for="requestCount">Number of requests</label>
+          <input id="requestCount" type="number" min="1" max="500" value="50" />
+          <label for="concurrency">Concurrency</label>
+          <input id="concurrency" type="number" min="1" max="50" value="5" />
+          <button class="primary-btn" id="runLoadTest" type="button">Run Load Test</button>
+          <pre class="output" id="loadOutput">Load test result will appear here.</pre>
+        </div>
+        <div class="panel">
+          <h3>Volume test data</h3>
+          <label for="volumeCount">Records to generate</label>
+          <input id="volumeCount" type="number" min="10" max="10000" value="1000" />
+          <button class="secondary-btn" id="generateVolume" type="button">Generate Health Logs</button>
+          <button class="secondary-btn" id="clearVolume" type="button">Clear Logs</button>
+          <p class="result" id="volumeResult">No volume data generated yet.</p>
+        </div>
+        <div class="panel">
+          <h3>Recovery and backup</h3>
+          <button class="secondary-btn" id="exportData" type="button">Export Browser Data</button>
+          <label class="file-label" for="importData">Import Data Backup</label>
+          <input id="importData" type="file" accept="application/json" />
+          <button class="danger-btn" id="resetData" type="button">Reset Demo Data</button>
+          <p class="result" id="recoveryResult">Backup and recovery output will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="acceptance">
+      <div class="section-heading">
+        <p class="eyebrow">Acceptance criteria</p>
+        <h2>Manual Acceptance Test Scenarios</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>Expected result</th><th>Testing type</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>BMI calculator</td><td>Valid input returns BMI category; invalid input shows error.</td><td>Unit, Functional, Regression</td></tr>
+            <tr><td>Appointment form</td><td>Valid request saves to dashboard; invalid fields are blocked.</td><td>Integration, System, Acceptance</td></tr>
+            <tr><td>Language toggle</td><td>Main headings and buttons switch between English and Bangla.</td><td>Localization, Compatibility</td></tr>
+            <tr><td>Journal security</td><td>Script text is displayed safely and not executed.</td><td>Security</td></tr>
+            <tr><td>Load test</td><td>API requests return success rate and response-time summary.</td><td>Load, Stress, Reliability</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section alt" id="privacy">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="privacyEyebrow">Compliance notice</p>
+        <h2 data-i18n="privacyTitle">Privacy, Disclaimer, and Accessibility</h2>
+      </div>
+      <div class="cards-grid three">
+        <article class="info-card">
+          <h3>Privacy</h3>
+          <p>This is a testing website. Form data is stored only in your browser localStorage unless you export it. Do not enter real medical information.</p>
+        </article>
+        <article class="info-card">
+          <h3>Medical disclaimer</h3>
+          <p>This website is for educational software testing only. It does not provide medical advice, diagnosis, or treatment.</p>
+        </article>
+        <article class="info-card">
+          <h3>Accessibility</h3>
+          <p>The site includes semantic HTML, labels, keyboard-accessible buttons, visible focus states, and ARIA live regions for usability testing.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> VitalLife Testing Website. Built for manual testing practice.</p>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <dialog class="login-dialog" id="loginDialog" aria-labelledby="loginTitle">
+    <form method="dialog" class="dialog-close-form">
+      <button class="icon-btn" aria-label="Close login dialog">×</button>
+    </form>
+    <form id="loginForm" class="login-form" novalidate>
+      <h2 id="loginTitle">Demo Login</h2>
+      <p class="hint">Use: <strong>demo@vitallife.test</strong> / <strong>Healthy123!</strong></p>
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" autocomplete="username" required />
+      <label for="loginPassword">Password</label>
+      <div class="password-row">
+        <input id="loginPassword" type="password" autocomplete="current-password" required />
+        <button type="button" class="secondary-btn small" id="showPassword">Show</button>
+      </div>
+      <button class="primary-btn" type="submit">Sign In</button>
+      <p class="error-message" id="loginMessage" aria-live="assertive"></p>
+    </form>
+  </dialog>
+
+  <section class="toast" id="toast" aria-live="polite" aria-atomic="true"></section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "vitallife-health-lifestyle-testing-website",
+  "version": "1.0.0",
+  "description": "A health and lifestyle demo website designed for manual functional and non-functional testing practice.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "manual-testing",
+    "functional-testing",
+    "non-functional-testing",
+    "health",
+    "lifestyle"
+  ],
+  "author": "VitalLife Demo",
+  "license": "MIT"
+}
